@@ -209,7 +209,7 @@ time {
     rotate: 0deg;
   }
   to {
-    rotate: 7deg;
+    rotate: 14deg;
   }
 }
 @keyframes flashlight-right {
@@ -217,7 +217,7 @@ time {
     rotate: 0deg;
   }
   to {
-    rotate: -7deg;
+    rotate: -14deg;
   }
 }
 @media (prefers-reduced-motion: reduce) {
