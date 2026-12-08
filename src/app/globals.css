@@ -146,3 +146,65 @@ dd,
 time {
   font-variant-numeric: tabular-nums;
 }
+
+/* Two flashlights over the officers' round, one from each top corner, crossing toward the title.
+   Light, not lift (DESIGN.md): a pale cobalt cone, blurred, fading out downward. They sway a few
+   degrees, slowly, and hold still when motion is reduced. */
+.flashlight {
+  position: absolute;
+  top: -8%;
+  z-index: -1;
+  width: min(70%, 760px);
+  height: 115%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 128deg at 0% 0%,
+    transparent 0deg,
+    rgb(120 170 255 / 0.22) 9deg,
+    rgb(170 205 255 / 0.3) 15deg,
+    rgb(120 170 255 / 0.22) 21deg,
+    transparent 32deg
+  );
+  filter: blur(18px);
+  mask-image: linear-gradient(to bottom, black 35%, transparent 90%);
+  transform-origin: top left;
+  animation: flashlight-sway 9s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+.flashlight-right {
+  right: 0;
+  background: conic-gradient(
+    from 200deg at 100% 0%,
+    transparent 0deg,
+    rgb(120 170 255 / 0.22) 11deg,
+    rgb(170 205 255 / 0.3) 17deg,
+    rgb(120 170 255 / 0.22) 23deg,
+    transparent 32deg
+  );
+  transform-origin: top right;
+  animation-name: flashlight-sway-right;
+  animation-delay: -4.5s;
+}
+@keyframes flashlight-sway-right {
+  from {
+    rotate: 3deg;
+  }
+  to {
+    rotate: -4deg;
+  }
+}
+.flashlight-left {
+  left: 0;
+}
+@keyframes flashlight-sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashlight {
+    animation: none;
+  }
+}

@@ -42,8 +42,10 @@ export async function OfficerRound({
     <section
       id="officers"
       aria-labelledby="officers-title"
-      className="scroll-mt-[72px] border-t border-white/10 section-y text-white"
+      className="relative isolate scroll-mt-[72px] overflow-hidden border-t border-white/10 section-y text-white"
     >
+      <div aria-hidden className="flashlight flashlight-left" />
+      <div aria-hidden className="flashlight flashlight-right" />
       <div className="shell">
         <span className="inline-flex rounded-full bg-lime px-3 py-1 text-[13px] font-semibold text-cobalt">
           {t('open')}
