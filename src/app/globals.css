@@ -185,7 +185,6 @@ time {
   right: 0;
   transform-origin: top right;
   animation-name: flashlight-right;
-  animation-delay: -2s;
   background: conic-gradient(
     from 202deg at 100% 0%,
     transparent 0deg,
