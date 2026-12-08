@@ -1,6 +1,6 @@
 # RISE CREW Web
 
-RISE CREW 창업 동아리 공식 홈페이지.
+성균관대 글로벌 창업동아리 RISE CREW 공식 홈페이지.
 
 ## 기술 스택
 

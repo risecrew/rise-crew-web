@@ -4,14 +4,12 @@ import { EMAIL } from '@/components/home/contact';
 import { PlusIcon } from '@/components/icons';
 import { PRIMARY } from '@/components/site/buttons';
 import { CopyButton } from '@/components/site/copy-button';
-import { NextNotice } from '@/components/site/next-notice';
 import { FaqHash } from '@/components/site/faq-hash';
 import { OfficerRound } from '@/components/join/officer-round';
 import { PageCover } from '@/components/site/page-cover';
 import { asLocale } from '@/i18n/as-locale';
 import { getBenefits, getFaqs, getOfficerRecruitment, getRecruitment, pick } from '@/lib/content';
 import { localizedAlternates } from '@/lib/metadata';
-import { cn } from '@/lib/utils';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -39,67 +37,36 @@ export default async function JoinPage({ params }: Props) {
     getBenefits(),
     getFaqs(),
   ]);
-  const open = recruitment.status === 'open';
 
   return (
     <main id="main" className="bg-stage">
       <PageCover eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
 
-      <section aria-labelledby="status-title" className="text-white">
-        <div className="shell">
-          <h2 id="status-title" className="sr-only">
-            {t('status.title')}
-          </h2>
-          <dl className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10 md:p-8">
-            <div>
-              <dt className="sr-only">{t('status.label')}</dt>
-              <dd>
-                <span
-                  className={cn(
-                    'inline-flex rounded-full px-3 py-1 text-[13px] font-semibold',
-                    open ? 'bg-lime text-cobalt' : 'bg-white/15 text-white',
-                  )}
-                >
-                  {open ? t('status.open') : t('status.closed')}
-                </span>
-              </dd>
+      {/* The teams' intake: shown only while it is open. Closed, the page goes straight to the
+          officers' round (the organizers, 2026-12). */}
+      {recruitment.status === 'open' ? (
+        <section aria-labelledby="status-title" className="text-white">
+          <div className="shell">
+            <h2 id="status-title" className="sr-only">
+              {t('status.title')}
+            </h2>
+            <div className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10 md:p-8">
+              <span className="inline-flex w-fit rounded-full bg-lime px-3 py-1 text-[13px] font-semibold text-cobalt">
+                {t('status.open')}
+              </span>
+              <dl>
+                <dt className="text-sm text-white/64">{t('status.period')}</dt>
+                <dd className="mt-2 text-base break-keep">{pick(recruitment.period, locale)}</dd>
+              </dl>
+              <a href={recruitment.applyUrl} target="_blank" rel="noreferrer" className={PRIMARY}>
+                {t('status.apply')}
+              </a>
             </div>
-            <div>
-              <dt className="text-sm text-white/64">
-                {open ? t('status.period') : t('status.nextLabel')}
-              </dt>
-              <dd className="mt-2 text-base break-keep">
-                {open ? (
-                  pick(recruitment.period, locale)
-                ) : recruitment.nextNotice ? (
-                  <NextNotice notice={recruitment.nextNotice} locale={locale} />
-                ) : (
-                  t('status.next')
-                )}
-              </dd>
-            </div>
-            {open ? (
-              <div>
-                <dt className="sr-only">{t('status.apply')}</dt>
-                <dd>
-                  <a
-                    href={recruitment.applyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={PRIMARY}
-                  >
-                    {t('status.apply')}
-                  </a>
-                </dd>
-              </div>
-            ) : null}
-          </dl>
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
-      <div className="mt-[72px] md:mt-24">
-        <OfficerRound round={officerRound} locale={locale} />
-      </div>
+      <OfficerRound round={officerRound} locale={locale} />
 
       <section aria-labelledby="who-title" className={SECTION}>
         <div className="shell">

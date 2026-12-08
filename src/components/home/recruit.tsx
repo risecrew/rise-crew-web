@@ -2,7 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import { PRIMARY } from '@/components/site/buttons';
 import type { Recruitment } from '@/content/schema';
 import type { Locale } from '@/i18n/locales';
-import { NextNotice } from '@/components/site/next-notice';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content';
 
@@ -18,7 +17,6 @@ export async function Recruit({
   applyLabel: string;
 }) {
   const t = await getTranslations('Home.recruit');
-  const notice = await getTranslations('NextNotice');
   const open = recruitment.status === 'open';
   const rows = [
     { label: t('who'), value: t('whoValue') },
@@ -40,8 +38,8 @@ export async function Recruit({
           <span className="text-sm font-semibold text-lime">{t('officers.more')} →</span>
         </Link>
       </div>
-      {/* Two halves of one weight: the state, when the next round opens and the way to the join page
-          on the left; who can apply and where the next round is announced on the right. */}
+      {/* Two halves of one weight: the state and the way to the join page on the left; who can apply
+          on the right. */}
       <div className="shell grid gap-10 md:grid-cols-2 md:gap-16">
         <div>
           {/* Open recruiting gets a lime mark; a closed one says so in the title alone. */}
@@ -53,13 +51,6 @@ export async function Recruit({
           <h2 id="recruit-title" className="font-display text-headline text-balance break-keep">
             {open ? t('title.open') : t('title.closed')}
           </h2>
-          {recruitment.nextNotice ? (
-            <p className="mt-4 text-lg font-semibold break-keep text-white">
-              {pick(recruitment.nextNotice.when, locale)}
-            </p>
-          ) : !open ? (
-            <p className="mt-4 text-lg break-keep text-white/80">{t('closedBody')}</p>
-          ) : null}
           <div className="mt-8">
             <Link href="/join" className={PRIMARY}>
               {applyLabel}
@@ -73,14 +64,6 @@ export async function Recruit({
               <dd className="mt-1 text-base break-keep">{row.value}</dd>
             </div>
           ))}
-          {recruitment.nextNotice ? (
-            <div>
-              <dt className="text-[13px] font-semibold text-white/64">{notice('via')}</dt>
-              <dd className="mt-2">
-                <NextNotice notice={recruitment.nextNotice} locale={locale} channelsOnly />
-              </dd>
-            </div>
-          ) : null}
         </dl>
       </div>
     </section>

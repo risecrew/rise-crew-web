@@ -160,9 +160,8 @@ describe('recruitmentSchema', () => {
     expect(r.success).toBe(false);
   });
 
-  it('requires a next notice when closed', () => {
-    const r = recruitmentSchema.safeParse({ status: 'closed' });
-    expect(r.success).toBe(false);
+  it('needs nothing more when closed', () => {
+    expect(recruitmentSchema.safeParse({ status: 'closed' }).success).toBe(true);
   });
 });
 

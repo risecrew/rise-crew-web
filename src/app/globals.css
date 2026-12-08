@@ -146,3 +146,82 @@ dd,
 time {
   font-variant-numeric: tabular-nums;
 }
+
+/* Two flashlights over the officers' round, one from each top corner, each lighting its own half
+   so the beams never cross. Light, not lift (DESIGN.md): a pale cobalt cone, blurred, fading out
+   downward and toward the middle. Each sways slowly outward from where it starts and back, never
+   toward the other, and holds still when motion is reduced. */
+.flashlight {
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  width: 50%;
+  height: min(100%, 420px);
+  pointer-events: none;
+  filter: blur(16px);
+  mask-composite: intersect;
+  animation-duration: 4s;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.flashlight-left {
+  left: 0;
+  transform-origin: top left;
+  animation-name: flashlight-left;
+  background: conic-gradient(
+    from 128deg at 0% 0%,
+    transparent 0deg,
+    rgb(120 170 255 / 0.18) 8deg,
+    rgb(170 205 255 / 0.26) 14deg,
+    rgb(120 170 255 / 0.18) 20deg,
+    transparent 30deg
+  );
+  mask-image:
+    linear-gradient(to bottom, black 30%, transparent 100%),
+    linear-gradient(to right, black 55%, transparent 100%);
+}
+.flashlight-right {
+  right: 0;
+  transform-origin: top right;
+  animation-name: flashlight-right;
+  background: conic-gradient(
+    from 202deg at 100% 0%,
+    transparent 0deg,
+    rgb(120 170 255 / 0.18) 10deg,
+    rgb(170 205 255 / 0.26) 16deg,
+    rgb(120 170 255 / 0.18) 22deg,
+    transparent 30deg
+  );
+  mask-image:
+    linear-gradient(to bottom, black 30%, transparent 100%),
+    linear-gradient(to left, black 55%, transparent 100%);
+}
+@media (width >= 48rem) {
+  .flashlight {
+    height: min(100%, 760px);
+  }
+}
+/* Clockwise turns the left light away from the middle; the right one turns the other way. */
+@keyframes flashlight-left {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}
+@keyframes flashlight-right {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: -14deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashlight-left,
+  .flashlight-right {
+    animation-name: none;
+  }
+}
