@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { Stamp } from '@/content/schema';
-import { getMentors, getPress, getStamps, pick, stampState } from '@/lib/content';
+import {
+  getMentors,
+  getOfficerRecruitment,
+  getPress,
+  getStamps,
+  pick,
+  stampState,
+} from '@/lib/content';
 
 const L = (ko: string, en: string) => ({ ko, en });
 const planned = (date?: string): Stamp => ({
@@ -69,5 +76,13 @@ describe('ordering', () => {
     const press = await getPress();
     const dates = press.map((p) => p.date);
     expect(dates).toEqual([...dates].sort().reverse());
+  });
+});
+
+describe('getOfficerRecruitment', () => {
+  it('reads the round the organizers announced', async () => {
+    const officer = await getOfficerRecruitment();
+    expect(officer.email).toBe('risecrew4@gmail.com');
+    expect(officer.instagram).toBe('skku_risecrew');
   });
 });

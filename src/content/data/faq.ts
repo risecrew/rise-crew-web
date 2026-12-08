@@ -2,14 +2,16 @@ import type { Faq } from '@/content/schema';
 
 const L = (ko: string, en: string) => ({ ko, en });
 
-// As the organizers answered them (2026-11): teams from the Humanities and Social Sciences Campus.
+// As the organizers answered them (2026-11, teams only from 2026-12): teams from the Humanities
+// and Social Sciences Campus.
 export const faqs: Faq[] = [
   {
     id: 'teams-only',
     question: L('팀 단위로만 지원이 가능한가요?', 'Can only teams apply?'),
+    // From cohort 3 there are no exceptions for solo founders (the organizers, 2026-12).
     answer: L(
-      '네, 원칙적으로 팀 단위 지원을 받고 있습니다. 다만, 우수한 역량과 성장 가능성을 갖춘 1인 창업가의 경우에도 예외적으로 지원 및 선발이 가능합니다.',
-      'Yes, as a rule we take applications from teams. Solo founders with strong skills and growth potential may be accepted as an exception.',
+      '네, 3기부터는 창업팀 단위로만 지원할 수 있습니다. 개인은 창업팀으로 지원할 수 없고, 대신 동아리 운영진으로 함께할 수 있습니다.',
+      'Yes. From cohort 3, only startup teams can apply. Individuals cannot apply as a team, but can join the club as officers.',
     ),
   },
   {

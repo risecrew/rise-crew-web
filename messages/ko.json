@@ -147,7 +147,11 @@
       "closedBody": "다음 모집 일정은 정해지면 지원 안내 페이지에 알립니다.",
       "who": "대상",
       "whoValue": "성균관대학교 인문사회과학캠퍼스 소속 학부생 및 대학원생",
-      "period": "기간"
+      "period": "기간",
+      "officers": {
+        "open": "3기 운영진을 모집하고 있습니다 · 12월 19일 마감",
+        "more": "자세히 보기"
+      }
     },
     "partners": {
       "title": "협력 기관"
@@ -243,6 +247,19 @@
       "apply": "지원하기",
       "nextLabel": "다음 모집"
     },
+    "officers": {
+      "title": "3기 운영진 모집",
+      "open": "모집 중",
+      "factsTitle": "모집 개요",
+      "scheduleTitle": "선발 일정",
+      "activitiesTitle": "주요 활동",
+      "goodFitTitle": "이런 분께 추천합니다",
+      "applyTitle": "지원 방법",
+      "applyBody": "폼에서 지원서 양식을 받아 작성한 뒤 {email}로 보내 주세요. 면접 일정도 폼에서 고를 수 있습니다.",
+      "form": "지원서·면접 일정 폼",
+      "mail": "메일로 지원서 보내기",
+      "ask": "문의: <email></email> · 인스타그램 <instagram></instagram>"
+    },
     "who": {
       "title": "지원 대상",
       "whoLabel": "대상",
@@ -250,7 +267,9 @@
       "kinds": "지원 형태",
       "kind": {
         "team": "창업팀"
-      }
+      },
+      "individualLabel": "개인 지원",
+      "individualValue": "창업팀으로는 지원할 수 없고, 동아리 운영진으로 지원할 수 있습니다."
     },
     "ask": "다른 궁금한 점은 <email></email>으로 보내 주세요.",
     "copy": "메일 주소 복사",
