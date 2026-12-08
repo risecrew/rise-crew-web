@@ -160,7 +160,7 @@ time {
   pointer-events: none;
   filter: blur(16px);
   mask-composite: intersect;
-  animation-duration: 8s;
+  animation-duration: 4s;
   animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
   animation-iteration-count: infinite;
   animation-direction: alternate;
@@ -185,7 +185,7 @@ time {
   right: 0;
   transform-origin: top right;
   animation-name: flashlight-right;
-  animation-delay: -4s;
+  animation-delay: -2s;
   background: conic-gradient(
     from 202deg at 100% 0%,
     transparent 0deg,
