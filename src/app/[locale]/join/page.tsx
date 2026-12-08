@@ -67,9 +67,7 @@ export default async function JoinPage({ params }: Props) {
         </section>
       ) : null}
 
-      <div className="mt-[72px] md:mt-24">
-        <OfficerRound round={officerRound} locale={locale} />
-      </div>
+      <OfficerRound round={officerRound} locale={locale} />
 
       <section aria-labelledby="who-title" className={SECTION}>
         <div className="shell">

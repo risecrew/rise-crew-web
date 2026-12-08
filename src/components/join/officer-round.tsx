@@ -42,8 +42,14 @@ export async function OfficerRound({
     <section
       id="officers"
       aria-labelledby="officers-title"
-      className="relative isolate scroll-mt-[72px] overflow-hidden border-t border-white/10 section-y text-white"
+      className="relative isolate scroll-mt-[72px] overflow-hidden section-y text-white"
     >
+      {/* The page cover's cobalt glow ends at the cover's foot; the same glow, upside down, picks it
+          up here so the two read as one light with the flashlights coming out of it. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 -z-10 h-[260px] bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgb(0_62_145/0.45),transparent_70%)] md:h-[350px]"
+      />
       <div aria-hidden className="flashlight flashlight-left" />
       <div aria-hidden className="flashlight flashlight-right" />
       <div className="shell">
