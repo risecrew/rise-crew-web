@@ -10,7 +10,6 @@ import { PageCover } from '@/components/site/page-cover';
 import { asLocale } from '@/i18n/as-locale';
 import { getBenefits, getFaqs, getOfficerRecruitment, getRecruitment, pick } from '@/lib/content';
 import { localizedAlternates } from '@/lib/metadata';
-import { cn } from '@/lib/utils';
 
 type Props = { params: Promise<{ locale: string }> };
 
