@@ -145,6 +145,20 @@ export const recruitmentSchema = z.discriminatedUnion('status', [
 ]);
 export type Recruitment = z.infer<typeof recruitmentSchema>;
 
+// A round of recruiting for the club's own officers, separate from the startup teams' intake. It
+// shows as open while it is in the content; when it ends, it is taken out or changed by hand.
+export const officerRecruitmentSchema = z.object({
+  lead: localizedSchema,
+  facts: z.array(z.object({ label: localizedSchema, value: localizedSchema })).min(1),
+  activities: z.array(localizedSchema).min(1),
+  goodFit: z.array(localizedSchema).min(1),
+  schedule: z.array(z.object({ label: localizedSchema, value: localizedSchema })).min(1),
+  email: z.email(),
+  formUrl: z.url(),
+  instagram: z.string().regex(/^[a-z0-9._]+$/),
+});
+export type OfficerRecruitment = z.infer<typeof officerRecruitmentSchema>;
+
 export const photoSchema = z.object({
   id,
   src: z.string().startsWith('/images/'),

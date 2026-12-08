@@ -6,9 +6,10 @@ import { PRIMARY } from '@/components/site/buttons';
 import { CopyButton } from '@/components/site/copy-button';
 import { NextNotice } from '@/components/site/next-notice';
 import { FaqHash } from '@/components/site/faq-hash';
+import { OfficerRound } from '@/components/join/officer-round';
 import { PageCover } from '@/components/site/page-cover';
 import { asLocale } from '@/i18n/as-locale';
-import { getBenefits, getFaqs, getRecruitment, pick } from '@/lib/content';
+import { getBenefits, getFaqs, getOfficerRecruitment, getRecruitment, pick } from '@/lib/content';
 import { localizedAlternates } from '@/lib/metadata';
 import { cn } from '@/lib/utils';
 
@@ -32,8 +33,9 @@ export default async function JoinPage({ params }: Props) {
   const locale = asLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations('Join');
-  const [recruitment, benefits, faqs] = await Promise.all([
+  const [recruitment, officerRound, benefits, faqs] = await Promise.all([
     getRecruitment(),
+    getOfficerRecruitment(),
     getBenefits(),
     getFaqs(),
   ]);
@@ -95,13 +97,18 @@ export default async function JoinPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="who-title" className={cn(SECTION, 'mt-[72px] md:mt-24')}>
+      <div className="mt-[72px] md:mt-24">
+        <OfficerRound round={officerRound} locale={locale} />
+      </div>
+
+      <section aria-labelledby="who-title" className={SECTION}>
         <div className="shell">
           <h2 id="who-title" className="font-display text-headline">
             {t('who.title')}
           </h2>
           {/* Who may apply, and in what form: SKKU Humanities and Social Sciences Campus students, as
-              a startup team (the organizers, 2026-11). */}
+              a startup team only; a person on their own joins as an officer (the organizers,
+              2026-12). */}
           <dl className="section-gap grid gap-4 border-t border-white/15 pt-6 text-base">
             <div>
               <dt className="text-[13px] font-semibold text-white/64">{t('who.whoLabel')}</dt>
@@ -110,6 +117,20 @@ export default async function JoinPage({ params }: Props) {
             <div>
               <dt className="text-[13px] font-semibold text-white/64">{t('who.kinds')}</dt>
               <dd className="mt-1 break-keep">{t('who.kind.team')}</dd>
+            </div>
+            <div>
+              <dt className="text-[13px] font-semibold text-white/64">
+                {t('who.individualLabel')}
+              </dt>
+              <dd className="mt-1 break-keep">
+                {t('who.individualValue')}{' '}
+                <a
+                  href="#officers"
+                  className="underline decoration-white/40 hover:decoration-white"
+                >
+                  {t('officers.title')}
+                </a>
+              </dd>
             </div>
           </dl>
           {/* TODO(운영진 확인): the selection steps and the activity details (period, meetings, required

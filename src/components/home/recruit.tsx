@@ -28,6 +28,18 @@ export async function Recruit({
 
   return (
     <section aria-labelledby="recruit-title" className="bg-cobalt/25 section-y text-white">
+      {/* The officers' round: one line to its block on the join page. Taken out by hand when the
+          round ends. */}
+      <div className="shell mb-10 md:mb-14">
+        <Link
+          href="/join#officers"
+          data-officer-line
+          className="flex flex-col gap-2 rounded-2xl border border-lime/40 bg-lime/10 px-5 py-4 transition-colors duration-150 ease-out hover:bg-lime/15 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span className="font-semibold break-keep">{t('officers.open')}</span>
+          <span className="text-sm font-semibold text-lime">{t('officers.more')} →</span>
+        </Link>
+      </div>
       {/* Two halves of one weight: the state, when the next round opens and the way to the join page
           on the left; who can apply and where the next round is announced on the right. */}
       <div className="shell grid gap-10 md:grid-cols-2 md:gap-16">

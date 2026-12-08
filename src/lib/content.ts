@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { benefits } from '@/content/data/benefits';
 import { faqs } from '@/content/data/faq';
 import { mentors } from '@/content/data/mentors';
+import { officerRecruitment } from '@/content/data/officer-recruitment';
 import { officers } from '@/content/data/officers';
 import { photos } from '@/content/data/photos';
 import { partners } from '@/content/data/partners';
@@ -16,6 +17,7 @@ import {
   faqSchema,
   growthStepSchema,
   mentorSchema,
+  officerRecruitmentSchema,
   officerSchema,
   partnerSchema,
   photoSchema,
@@ -44,6 +46,7 @@ const data = {
   faqs: z.array(faqSchema).parse(faqs),
   benefits: z.array(benefitSchema).parse(benefits),
   recruitment: recruitmentSchema.parse(recruitment),
+  officerRecruitment: officerRecruitmentSchema.parse(officerRecruitment),
   photos: z.array(photoSchema).parse(photos),
 };
 
@@ -109,6 +112,9 @@ export async function getBenefits() {
 }
 export async function getRecruitment() {
   return data.recruitment;
+}
+export async function getOfficerRecruitment() {
+  return data.officerRecruitment;
 }
 export async function getPhotos() {
   return data.photos;
