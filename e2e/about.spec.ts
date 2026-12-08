@@ -5,9 +5,7 @@ import { expect, test } from '@playwright/test';
 test('about says who we are, who backs us and the milestones', async ({ page }) => {
   await page.goto('/ko/about');
   await expect(page.locator('h1')).toHaveText('RISE CREW');
-  await expect(page.locator('[data-page-cover]')).toContainText(
-    '성균관대학교 앵커사업단 산하 글로벌 창업 동아리',
-  );
+  await expect(page.locator('[data-page-cover]')).toContainText('성균관대 글로벌 창업동아리');
   await expect(page.getByRole('heading', { name: '앵커사업단과 함께합니다' })).toBeVisible();
   await expect(page.getByText('신동원 교수')).toBeVisible();
   const milestones = page.locator('section[aria-labelledby="milestones-title"] ol > li');

@@ -1,8 +1,8 @@
 {
   "Meta": {
     "home": {
-      "title": "RISE CREW | Sungkyunkwan University startup club",
-      "description": "RISE CREW is a global startup club under the Seoul ANCHOR Project Group. We grow founders who execute, from campus to the world."
+      "title": "RISE CREW | SKKU global startup club",
+      "description": "RISE CREW is the global startup club of Sungkyunkwan University (SKKU). We grow founders who execute, from campus to the world."
     },
     "about": {
       "title": "About | RISE CREW",
@@ -46,7 +46,7 @@
     "program": "Program"
   },
   "Footer": {
-    "supportedBy": "Global startup club under the Seoul ANCHOR Project Group",
+    "supportedBy": "SKKU global startup club",
     "address": "Room 50322, Hoam Hall, 25-2 Sungkyunkwan-ro, Jongno-gu, Seoul",
     "rights": "© {year} RISE CREW",
     "madeBy": "made by sungdaeBullZooMuk, sjhbread",
@@ -76,7 +76,7 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "A global startup club under the Seoul ANCHOR Project Group",
+      "eyebrow": "SKKU global startup club",
       "title": "RISE CREW",
       "body": "Education and mentoring, commercialization support, overseas expos and IR.",
       "teams": "<em>{teams} startup teams</em> are growing with us.",
@@ -142,9 +142,8 @@
       },
       "title": {
         "open": "We are recruiting now",
-        "closed": "Recruitment for cohort 2 has closed"
+        "closed": "From cohort 3, startup teams apply together"
       },
-      "closedBody": "We will post the next intake dates on the join page once they are set.",
       "who": "Who",
       "whoValue": "Undergraduate and graduate students at the SKKU Humanities and Social Sciences Campus",
       "period": "When",
@@ -177,7 +176,7 @@
     }
   },
   "About": {
-    "lead": "A global startup club under the Seoul ANCHOR Project Group. We grow founders who can execute through education, practice and global experience.",
+    "lead": "The global startup club of Sungkyunkwan University (SKKU). We grow founders who can execute through education, practice and global experience.",
     "rise": {
       "title": "Four promises in our name",
       "r": "Reach your vision",
@@ -239,13 +238,9 @@
     "lead": "Startup teams at the SKKU Humanities and Social Sciences Campus can apply.",
     "status": {
       "title": "Recruitment",
-      "label": "Status",
       "open": "Recruiting",
-      "closed": "Closed",
       "period": "Recruitment period",
-      "next": "We will announce the next intake once it is set.",
-      "apply": "Apply",
-      "nextLabel": "Next intake"
+      "apply": "Apply"
     },
     "officers": {
       "title": "Officers for cohort 3",
@@ -1025,8 +1020,5 @@
     },
     "lately": "Recent activities in this stage",
     "cta": "Want to take part?"
-  },
-  "NextNotice": {
-    "via": "Details will be posted on"
   }
 }

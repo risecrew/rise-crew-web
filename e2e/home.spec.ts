@@ -6,7 +6,7 @@ import { expectNoHorizontalScroll } from './helpers';
 test('the home opens on who we are, over a real photo that holds still', async ({ page }) => {
   await page.goto('/ko');
   const hero = page.locator('[data-hero]');
-  await expect(hero).toContainText('성균관대학교 앵커사업단 산하 글로벌 창업 동아리');
+  await expect(hero).toContainText('성균관대 글로벌 창업동아리');
   await expect(page.locator('h1')).toHaveText('RISE CREW');
   await expect(hero).toContainText('25개 창업팀');
   await expect(hero.locator('img')).toHaveAttribute('alt', /라운드테이블 워크숍 참가자와 멘토들/);

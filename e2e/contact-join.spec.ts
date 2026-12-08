@@ -12,7 +12,9 @@ test('join shows the status, who can apply, six benefits and one answer at a tim
 }) => {
   await page.goto('/en/join');
   await expect(page.locator('h1')).toHaveText('Apply to RISE CREW');
-  await expect(page.getByText('Closed', { exact: true })).toBeVisible();
+  // The teams' intake is closed, so no status card and no "next intake" notice.
+  await expect(page.locator('section[aria-labelledby="status-title"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('first half of 2027');
   const who = page.locator('section[aria-labelledby="who-title"]');
   await expect(who).toContainText('Humanities and Social Sciences Campus');
   await expect(who).toContainText('Startup team');
