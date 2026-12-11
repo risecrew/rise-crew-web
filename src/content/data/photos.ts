@@ -119,10 +119,11 @@ export const photos: Photo[] = [
     event: 'beyond-expo',
   },
   {
-    id: 'roundtable-2026-08-group',
-    src: '/images/activities/roundtable-2026-08-group.jpg',
-    width: 3200,
-    height: 2133,
+    // Cut from the original (5184 wide) so that the people, not the ceiling, fill it.
+    id: 'roundtable-2026-08-crew',
+    src: '/images/activities/roundtable-2026-08-crew.jpg',
+    width: 3840,
+    height: 1600,
     alt: L(
       'RISE CREW 바람막이를 입고 무대 앞에서 주먹을 들어 올린 제2회 SKKU 창업팀 라운드테이블 워크숍 참가자와 멘토들',
       'Participants and mentors in RISE CREW jackets raising their fists in front of the stage at the 2nd SKKU startup team roundtable workshop',

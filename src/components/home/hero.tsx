@@ -34,24 +34,28 @@ export async function Hero({
     >
       {photo ? (
         <>
-          <Image
-            src={photo.src}
-            alt={pick(photo.alt, locale)}
-            fill
-            priority
-            sizes="100vw"
-            quality={75}
-            className="-z-10 object-cover"
-          />
-          {/* Dark at the top so the header reads over any photo, and from the middle down to the
-              stage colour itself, so the words read and the photo ends with no seam. */}
+          {/* The photo takes the upper part, so the people stand above the words, not behind them.
+              On a phone only its middle shows, so it is far wider than the screen. */}
+          <div className="absolute inset-x-0 top-0 -z-10 h-[74%]">
+            <Image
+              src={photo.src}
+              alt={pick(photo.alt, locale)}
+              fill
+              priority
+              sizes="(max-width: 767px) 220vw, 100vw"
+              quality={90}
+              className="object-cover"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(180deg,transparent,rgb(7_9_15/0.6)_45%,var(--color-stage))]"
+            />
+          </div>
+          {/* Dark at the top so the header reads over any photo; the photo itself ends in the stage
+              colour, so there is no seam. */}
           <div
             aria-hidden
             className="absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(180deg,rgb(7_9_15/0.75),transparent)]"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 -z-10 h-[75%] bg-[linear-gradient(180deg,transparent,rgb(7_9_15/0.7)_45%,var(--color-stage))]"
           />
         </>
       ) : null}
@@ -91,7 +95,7 @@ export async function Hero({
         </div>
       </div>
       {photo && event ? (
-        <p className="absolute right-6 bottom-6 hidden text-sm text-white/64 md:block">
+        <p className="absolute right-6 bottom-24 hidden text-sm text-white/64 md:block">
           {formatCaption(event, locale)}
         </p>
       ) : null}

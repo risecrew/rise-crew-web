@@ -10,6 +10,7 @@ import { isAuthEnabled } from '@/lib/auth/config';
 import { atLeast } from '@/lib/auth/roles';
 import { getViewer } from '@/lib/auth/viewer';
 import { localizedAlternates } from '@/lib/metadata';
+import { teamIn } from '@/lib/teams/english';
 import { listTeams, logoUrl } from '@/lib/teams/queries';
 import { parseTeamsQuery, type TeamsQuery } from '@/lib/teams/query';
 import { cn } from '@/lib/utils';
@@ -112,7 +113,11 @@ export default async function StartupsPage({ params, searchParams }: Props) {
               </p>
               <ul className="mt-3 grid gap-x-10 md:grid-cols-2">
                 {teams.map((team) => (
-                  <TeamCard key={team.id} team={team} logo={logoUrl(team.logo_path)} />
+                  <TeamCard
+                    key={team.id}
+                    team={teamIn(team, locale)}
+                    logo={logoUrl(team.logo_path)}
+                  />
                 ))}
               </ul>
             </>

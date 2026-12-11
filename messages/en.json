@@ -1050,5 +1050,12 @@
     "previous": "Previous",
     "next": "Next",
     "back": "See the whole program"
+  },
+  "RecruitButton": {
+    "region": "Recruiting",
+    "title": "Officers wanted",
+    "left": "D-{days}",
+    "today": "Last day",
+    "close": "Close the recruiting button"
   }
 }

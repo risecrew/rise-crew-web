@@ -6,6 +6,7 @@ const L = (ko: string, en: string) => ({ ko, en });
 // teams only; a person on their own joins as an officer. The headcount is not decided yet, so it
 // reads "O명" as in the notice.
 export const officerRecruitment: OfficerRecruitment = {
+  closesAt: '2026-12-19T23:59:59+09:00',
   lead: L(
     '내년 RISE CREW 3기 운영을 함께할 핵심 운영진을 모집합니다. 3기부터는 창업팀 중심으로 운영되어, 개인은 운영진으로만 참여할 수 있습니다.',
     'We are looking for the core officers who will run RISE CREW cohort 3 next year. From cohort 3 the club is run around startup teams, so individuals can take part only as officers.',

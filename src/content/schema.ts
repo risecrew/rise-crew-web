@@ -161,6 +161,8 @@ export type Recruitment = z.infer<typeof recruitmentSchema>;
 // A round of recruiting for the club's own officers, separate from the startup teams' intake. It
 // shows as open while it is in the content; when it ends, it is taken out or changed by hand.
 export const officerRecruitmentSchema = z.object({
+  // The end of the application period, with its time zone.
+  closesAt: z.iso.datetime({ offset: true }),
   lead: localizedSchema,
   facts: z.array(z.object({ label: localizedSchema, value: localizedSchema })).min(1),
   activities: z.array(localizedSchema).min(1),

@@ -1050,5 +1050,12 @@
     "previous": "이전",
     "next": "다음",
     "back": "프로그램 전체 보기"
+  },
+  "RecruitButton": {
+    "region": "모집",
+    "title": "3기 운영진 모집 중",
+    "left": "D-{days}",
+    "today": "오늘 마감",
+    "close": "모집 버튼 닫기"
   }
 }
