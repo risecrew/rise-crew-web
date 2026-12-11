@@ -1024,7 +1024,9 @@
     },
     "lately": "최근 활동",
     "cta": "프로그램에 참여하고 싶다면",
-    "vccLink": "회차별로 보기"
+    "vccLink": "회차별로 보기",
+    "latelyPrevious": "이전 활동",
+    "latelyNext": "다음 활동"
   },
   "Vcc": {
     "eyebrow": "프로그램",

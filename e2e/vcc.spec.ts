@@ -36,12 +36,17 @@ test('the VCC page lists every recorded session, and each opens its card news', 
   await expect(button).toBeFocused();
 });
 
-test('the program page lists the latest VCC sessions, and each leads to its place', async ({
+test('the program page lists the VCC sessions in a row that moves sideways, and each leads to its place', async ({
   page,
 }) => {
   await page.goto('/ko/program');
   const cards = page.locator('#campus a[href*="#session-"]');
-  await expect(cards).toHaveText([/VCC 14차/, /VCC 13차/, /VCC 12차/]);
+  await expect(cards).toHaveCount(13);
+  await expect(cards.first()).toContainText('VCC 14차');
+  await expect(cards.last()).toContainText('VCC 2차');
+  await expect(cards.last()).not.toBeInViewport();
+  await cards.last().focus();
+  await expect(cards.last()).toBeInViewport();
   await cards.nth(1).click();
   await page.waitForURL('**/ko/program/vcc#session-13');
   await expect(page.locator('#session-13')).toBeInViewport();

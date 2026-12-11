@@ -1024,7 +1024,9 @@
     },
     "lately": "Recent activities in this stage",
     "cta": "Want to take part?",
-    "vccLink": "See every session"
+    "vccLink": "See every session",
+    "latelyPrevious": "Earlier cards",
+    "latelyNext": "More cards"
   },
   "Vcc": {
     "eyebrow": "Program",

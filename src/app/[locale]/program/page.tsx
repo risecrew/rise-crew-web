@@ -20,6 +20,7 @@ import {
 } from '@/lib/content';
 import { eventOf, recentEvents } from '@/lib/events';
 import { formatCaption, formatDateRange, formatStampDate } from '@/lib/format';
+import { SideScroll } from '@/components/site/side-scroll';
 import { cn } from '@/lib/utils';
 import { localizedAlternates } from '@/lib/metadata';
 
@@ -116,7 +117,10 @@ export default async function ProgramPage({ params }: Props) {
       {STAGES.map((stage, index) => {
         const photo = PHOTO[stage] ? photos.find((p) => p.id === PHOTO[stage]) : undefined;
         const event = photo ? eventOf(photo, stamps) : undefined;
-        const lately = recent.filter((r) => r.stage === stage).slice(0, 3);
+        // The campus runs so often that its row holds everything and moves sideways.
+        const sideways = stage === 'campus';
+        const here = recent.filter((r) => r.stage === stage);
+        const lately = sideways ? here : here.slice(0, 3);
         return (
           <section
             key={stage}
@@ -202,7 +206,20 @@ export default async function ProgramPage({ params }: Props) {
                   ))}
               </ul>
             </div>
-            {lately.length > 0 ? (
+            {lately.length > 0 && sideways ? (
+              <div className="mt-14">
+                <SideScroll
+                  title={<h3 className="font-display text-subhead">{t('lately')}</h3>}
+                  labels={{ previous: t('latelyPrevious'), next: t('latelyNext') }}
+                >
+                  {lately.map((item) => (
+                    <li key={item.id} className="w-[232px] shrink-0 snap-start md:w-[282px]">
+                      <LatelyCard item={item} tall />
+                    </li>
+                  ))}
+                </SideScroll>
+              </div>
+            ) : lately.length > 0 ? (
               <div className="shell mt-14">
                 <h3 className="font-display text-subhead">{t('lately')}</h3>
                 <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -233,20 +250,25 @@ export default async function ProgramPage({ params }: Props) {
 }
 
 // The photo, then its name and "place · date"; the whole card is the link when it leads somewhere.
-// The photo sits high in its frame, as a VCC cover has its text along the bottom.
-function LatelyCard({ item }: { item: Lately }) {
+// A tall card is the 4:5 of the card news, so a cover shows whole.
+function LatelyCard({ item, tall = false }: { item: Lately; tall?: boolean }) {
   const body = (
     <>
-      <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
+      <div
+        className={cn(
+          'relative overflow-hidden rounded-xl bg-white/5',
+          tall ? 'aspect-[4/5]' : 'aspect-[3/2]',
+        )}
+      >
         <Image
           src={item.src}
           alt={item.alt}
           fill
-          sizes="(min-width: 1200px) 384px, (min-width: 768px) 50vw, 100vw"
+          sizes={tall ? '282px' : '(min-width: 1200px) 384px, (min-width: 768px) 50vw, 100vw'}
           className={cn(
             'object-cover',
             item.href &&
-              'object-[50%_17%] transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03]',
+              'transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03]',
           )}
         />
       </div>
