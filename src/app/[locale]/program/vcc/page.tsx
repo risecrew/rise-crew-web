@@ -20,12 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// VCC, the startup course run with Kakao Mobility: every session in order, each with its card news.
+// VCC, the startup course run with Kakao Mobility: every session, newest first, each with its card news.
 export default async function VccPage({ params }: Props) {
   const locale = asLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations('Vcc');
-  const sessions = await getVccSessions();
+  // Newest first.
+  const sessions = [...(await getVccSessions())].reverse();
 
   return (
     <main id="main" className="bg-stage text-white">
@@ -45,8 +46,9 @@ export default async function VccPage({ params }: Props) {
               return (
                 <li
                   key={number}
+                  id={`session-${number}`}
                   data-vcc-session={number}
-                  className="border-t border-white/15 pt-6"
+                  className="scroll-mt-[104px] border-t border-white/15 pt-6"
                 >
                   <SessionCards
                     photos={Array.from({ length: cards }, (_, i) => ({

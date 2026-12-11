@@ -7,6 +7,7 @@ test('the VCC page lists every recorded session, and each opens its card news', 
   await page.getByRole('link', { name: '회차별로 보기' }).click();
   await page.waitForURL('**/ko/program/vcc');
   await expect(page.locator('[data-vcc-session]')).toHaveCount(13);
+  await expect(page.locator('[data-vcc-session]').first()).toContainText('14차');
   await expect(page.locator('main')).toContainText('14번');
 
   const third = page.locator('[data-vcc-session="3"]');
@@ -19,7 +20,29 @@ test('the VCC page lists every recorded session, and each opens its card news', 
   await viewer.getByRole('button', { name: '다음' }).click();
   await expect(viewer).toContainText('2 / 3');
   await expect(viewer.getByRole('img')).toHaveJSProperty('complete', true);
+  // A sideways swipe on a trackpad moves one card; an up-and-down one moves nothing behind.
+  const scrolled = await page.evaluate(() => window.scrollY);
+  await page.evaluate(() => {
+    const dialog = document.querySelector('dialog[open]')!;
+    for (const deltaX of [20, 40, 60, 40, 20])
+      dialog.dispatchEvent(new WheelEvent('wheel', { deltaX, bubbles: true, cancelable: true }));
+  });
+  await expect(viewer).toContainText('3 / 3');
+  await page.mouse.wheel(0, 600).catch(() => {}); // not on mobile WebKit
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
+  await expect(page.locator('html')).toHaveCSS('overflow-y', 'hidden');
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
   await expect(button).toBeFocused();
+});
+
+test('the program page lists the latest VCC sessions, and each leads to its place', async ({
+  page,
+}) => {
+  await page.goto('/ko/program');
+  const cards = page.locator('#campus a[href*="#session-"]');
+  await expect(cards).toHaveText([/VCC 14차/, /VCC 13차/, /VCC 12차/]);
+  await cards.nth(1).click();
+  await page.waitForURL('**/ko/program/vcc#session-13');
+  await expect(page.locator('#session-13')).toBeInViewport();
 });
