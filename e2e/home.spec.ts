@@ -10,7 +10,7 @@ test('the home opens on who we are, over a real photo that holds still', async (
   await expect(page.locator('h1')).toHaveText('RISE CREW');
   await expect(hero).toContainText('25개 창업팀');
   await expect(hero.locator('img')).toHaveAttribute('alt', /라운드테이블 워크숍 참가자와 멘토들/);
-  await expect(hero.locator('img')).toHaveAttribute('sizes', '100vw');
+  await expect(hero.locator('img')).toHaveAttribute('sizes', '(max-width: 767px) 220vw, 100vw');
   // No scroll-held stage: the hero is one screen at most.
   const height = await hero.evaluate((el) => el.getBoundingClientRect().height);
   expect(height).toBeLessThanOrEqual(880);

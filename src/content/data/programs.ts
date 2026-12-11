@@ -8,7 +8,7 @@ export const programs: Program[] = [
     id: 'vcc',
     stage: 'campus',
     name: L('VCC (Venture Creation Course)', 'VCC (Venture Creation Course)'),
-    meta: L('18회차 · 카카오모빌리티 공동 개발', '18 sessions · co-developed with Kakao Mobility'),
+    meta: L('14회 · 카카오모빌리티 공동 개발', '14 sessions · co-developed with Kakao Mobility'),
     summary: L(
       '카카오모빌리티와 함께 만든 실전 창업 교육입니다.',
       'A hands-on venture course built with Kakao Mobility.',

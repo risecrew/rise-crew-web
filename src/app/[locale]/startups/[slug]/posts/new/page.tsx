@@ -6,6 +6,7 @@ import { PostForm } from '@/components/teams/post-form';
 import { asLocale } from '@/i18n/as-locale';
 import { isAuthEnabled } from '@/lib/auth/config';
 import { requireViewer } from '@/lib/auth/viewer';
+import { teamIn } from '@/lib/teams/english';
 import { getTeamAccess, getTeamBySlug } from '@/lib/teams/queries';
 import { AccountLayout, accountMetadata } from '../../../../account-layout';
 
@@ -35,7 +36,7 @@ export default async function NewPostPage({ params }: Props) {
     <AccountLayout>
       <div className="w-full max-w-2xl">
         <h1 className={TITLE}>{t('newPost')}</h1>
-        <p className="mt-4 text-lg break-keep text-white/85">{team.name}</p>
+        <p className="mt-4 text-lg break-keep text-white/85">{teamIn(team, locale).name}</p>
         <PostForm team={team} />
       </div>
     </AccountLayout>

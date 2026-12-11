@@ -13,6 +13,7 @@ import { Link } from '@/i18n/navigation';
 import { isAuthEnabled } from '@/lib/auth/config';
 import { getViewer } from '@/lib/auth/viewer';
 import { localizedAlternates } from '@/lib/metadata';
+import { teamIn } from '@/lib/teams/english';
 import {
   getTeamAccess,
   getTeamBySlug,
@@ -33,8 +34,9 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
   if (!isAuthEnabled()) return {};
   const { locale: raw, slug } = await params;
   const locale = asLocale(raw);
-  const team = await getTeamBySlug(slug);
-  if (!team) return {};
+  const found = await getTeamBySlug(slug);
+  if (!found) return {};
+  const team = teamIn(found, locale);
   const description = team.tagline || team.intro.slice(0, 120) || undefined;
   const image = teamShareImage(team);
   const t = await getTranslations({ locale, namespace: 'Teams' });
@@ -62,8 +64,9 @@ export default async function TeamPage({ params, searchParams }: Props) {
   const locale = asLocale(raw);
   setRequestLocale(locale);
 
-  const team = await getTeamBySlug(slug);
-  if (!team) notFound();
+  const found = await getTeamBySlug(slug);
+  if (!found) notFound();
+  const team = teamIn(found, locale);
 
   const t = await getTranslations('Teams');
   const { page } = parseTeamsQuery(await searchParams);

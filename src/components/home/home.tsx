@@ -37,7 +37,7 @@ export async function Home({ locale, stats, stamps, photos, partners, recruitmen
   };
 
   // The opening: the crew and its mentors in their jackets at the second roundtable workshop.
-  const opening = photo('roundtable-2026-08-group');
+  const opening = photo('roundtable-2026-08-crew');
   const teams = value('teams')?.value ?? '';
   const open = recruitment.status === 'open';
   const applyLabel = open ? nav('apply') : nav('applyInfoLong');
@@ -83,7 +83,7 @@ export async function Home({ locale, stats, stamps, photos, partners, recruitmen
       <Stages
         locale={locale}
         photos={{
-          campus: shot('seminar-2025-11'),
+          campus: shot('vcc-2026-04'),
           domestic: shot('workshop-2026-01'),
           global: shot('techfest-vietnam'),
         }}

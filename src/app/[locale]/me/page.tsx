@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { teamIn } from '@/lib/teams/english';
 import { asLocale } from '@/i18n/as-locale';
 import { Link } from '@/i18n/navigation';
 import { isAuthEnabled } from '@/lib/auth/config';
@@ -156,7 +157,7 @@ export default async function MyPage({ params, searchParams }: Props) {
                         prefetch={false}
                         className="inline-flex min-h-11 items-center text-lg font-semibold wrap-anywhere break-keep text-white underline underline-offset-4"
                       >
-                        {team.name}
+                        {teamIn({ ...team }, locale).name}
                       </Link>
                     </li>
                   ))}

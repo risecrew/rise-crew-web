@@ -65,12 +65,34 @@ export const programSchema = z.object({
   id,
   stage: stageSchema,
   name: localizedSchema,
-  // How it runs, in a few words: "18 sessions · co-developed with Kakao Mobility".
+  // How it runs, in a few words: "14 sessions · co-developed with Kakao Mobility".
   meta: localizedSchema.optional(),
   summary: localizedSchema,
   details: z.array(localizedSchema),
 });
 export type Program = z.infer<typeof programSchema>;
+
+// One session of the VCC course, with the card news made for it.
+export const vccSessionSchema = z.object({
+  number: z.number().int().min(1),
+  date: z.iso.date(),
+  place: z.enum(['skku', 'kakao']),
+  topic: localizedSchema,
+  speakers: z
+    .array(
+      z.object({
+        name: localizedSchema,
+        org: localizedSchema,
+        role: localizedSchema,
+        // Whether the speaker is also one of the club's mentors.
+        mentor: z.boolean().optional(),
+      }),
+    )
+    .min(1),
+  summary: localizedSchema,
+  cards: z.number().int().min(1),
+});
+export type VccSession = z.infer<typeof vccSessionSchema>;
 
 export const mentorSchema = z.object({
   id,
@@ -139,6 +161,8 @@ export type Recruitment = z.infer<typeof recruitmentSchema>;
 // A round of recruiting for the club's own officers, separate from the startup teams' intake. It
 // shows as open while it is in the content; when it ends, it is taken out or changed by hand.
 export const officerRecruitmentSchema = z.object({
+  // The end of the application period, with its time zone.
+  closesAt: z.iso.datetime({ offset: true }),
   lead: localizedSchema,
   facts: z.array(z.object({ label: localizedSchema, value: localizedSchema })).min(1),
   activities: z.array(localizedSchema).min(1),

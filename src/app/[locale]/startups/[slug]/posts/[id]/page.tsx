@@ -19,6 +19,7 @@ import {
   signPhotos,
   teamShareImage,
 } from '@/lib/teams/queries';
+import { teamIn } from '@/lib/teams/english';
 import { isUuid } from '@/lib/teams/query';
 import { postDate } from '@/lib/teams/text';
 
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = asLocale(raw);
   const found = await readPost(slug, id);
   if (!found) return {};
-  const { team, post } = found;
+  const { post } = found;
+  const team = teamIn(found.team, locale);
   const path = `/startups/${team.slug}/posts/${post.id}` as const;
   const image = teamShareImage(team);
   return {
@@ -71,7 +73,8 @@ export default async function PostPage({ params }: Props) {
 
   const found = await readPost(slug, id);
   if (!found) notFound();
-  const { team, post } = found;
+  const { post } = found;
+  const team = teamIn(found.team, locale);
 
   const t = await getTranslations('Teams');
   const [photos, access] = await Promise.all([

@@ -6,6 +6,7 @@ import { PostForm } from '@/components/teams/post-form';
 import { asLocale } from '@/i18n/as-locale';
 import { isAuthEnabled } from '@/lib/auth/config';
 import { requireViewer } from '@/lib/auth/viewer';
+import { teamIn } from '@/lib/teams/english';
 import { getPost, getTeamAccess, getTeamBySlug, signPhotoPairs } from '@/lib/teams/queries';
 import { isUuid } from '@/lib/teams/query';
 import { AccountLayout, accountMetadata } from '../../../../../account-layout';
@@ -38,7 +39,7 @@ export default async function EditPostPage({ params }: Props) {
     <AccountLayout>
       <div className="w-full max-w-2xl">
         <h1 className={TITLE}>{t('editPost')}</h1>
-        <p className="mt-4 text-lg break-keep text-white/85">{team.name}</p>
+        <p className="mt-4 text-lg break-keep text-white/85">{teamIn(team, locale).name}</p>
         <PostForm
           team={team}
           post={{

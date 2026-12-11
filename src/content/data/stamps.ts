@@ -123,6 +123,19 @@ export const stamps: Stamp[] = [
     evidence: [orientation],
   },
   {
+    id: 'vcc-2',
+    date: '2026-04-03',
+    city: seoul,
+    country: 'KR',
+    title: { ko: 'VCC 2차', en: 'VCC session 2' },
+    label: { ko: 'VCC 2차', en: 'VCC 2' },
+    stage: 'campus',
+    status: 'done',
+    evidence: [
+      { kind: 'photo', label: { ko: '행사 사진 (2026.04)', en: 'Event photos (Apr 2026)' } },
+    ],
+  },
+  {
     id: 'sushi-tech',
     date: '2026-04',
     city: { ko: '도쿄, 일본', en: 'Tokyo, Japan' },
