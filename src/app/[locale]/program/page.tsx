@@ -233,7 +233,7 @@ export default async function ProgramPage({ params }: Props) {
 }
 
 // The photo, then its name and "place · date"; the whole card is the link when it leads somewhere.
-// The photo starts from the top, as a VCC cover has its text along the bottom.
+// The photo sits high in its frame, as a VCC cover has its text along the bottom.
 function LatelyCard({ item }: { item: Lately }) {
   const body = (
     <>
@@ -246,7 +246,7 @@ function LatelyCard({ item }: { item: Lately }) {
           className={cn(
             'object-cover',
             item.href &&
-              'object-top transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03]',
+              'object-[50%_17%] transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03]',
           )}
         />
       </div>
