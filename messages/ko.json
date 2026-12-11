@@ -26,6 +26,10 @@
     "program": {
       "title": "프로그램 | RISE CREW",
       "description": "캠퍼스에서 세계까지, RISE CREW의 3단계 성장 프로그램."
+    },
+    "vcc": {
+      "title": "VCC | RISE CREW",
+      "description": "RISE CREW와 카카오모빌리티가 함께 만든 실전 창업 교육 VCC의 회차별 주제, 연사와 카드뉴스."
     }
   },
   "Nav": {
@@ -105,7 +109,7 @@
         "label": "캠퍼스",
         "word": "Campus",
         "goal": "창업의 기본기",
-        "item1": "VCC 실전 창업 교육 18회",
+        "item1": "VCC 실전 창업 교육 14회",
         "item2": "전문 멘토단 1:1 멘토링",
         "item3": "팀 빌딩·정기 세미나"
       },
@@ -1019,6 +1023,30 @@
       "body": "국내에서 검증한 모델로 해외 시장에 진출합니다."
     },
     "lately": "최근 활동",
-    "cta": "프로그램에 참여하고 싶다면"
+    "cta": "프로그램에 참여하고 싶다면",
+    "vccLink": "회차별로 보기"
+  },
+  "Vcc": {
+    "eyebrow": "프로그램",
+    "title": "VCC, 현장에서 배우는 창업",
+    "lead": "카카오모빌리티와 함께 만든 실전 창업 교육입니다. 2026년 한 해 동안 창업가와 투자자를 14번 만났습니다.",
+    "listTitle": "회차별 기록",
+    "listBody": "카드뉴스로 남긴 2차부터 14차까지의 기록입니다.",
+    "number": "{number}차",
+    "place": {
+      "skku": "성균관대 국제관",
+      "kakao": "카카오모빌리티 사옥"
+    },
+    "mentor": "RISE CREW 멘토",
+    "cards": "카드뉴스 {count}장 보기",
+    "open": "{number}차 카드뉴스 {count}장 크게 보기",
+    "cover": "{number}차 카드뉴스 표지: {topic}",
+    "card": "{number}차 카드뉴스 {index}번째 장",
+    "viewer": "VCC {number}차 카드뉴스",
+    "caption": "VCC {number}차 · {topic}",
+    "close": "닫기",
+    "previous": "이전",
+    "next": "다음",
+    "back": "프로그램 전체 보기"
   }
 }

@@ -25,7 +25,7 @@ export const stats: Stat[] = [
   },
   {
     id: 'vcc-sessions',
-    value: '18',
+    value: '14',
     label: { ko: 'VCC 실전 창업 교육 회차', en: 'VCC sessions' },
     basis: { ko: '카카오모빌리티 공동 커리큘럼', en: 'Co-developed with Kakao Mobility' },
   },

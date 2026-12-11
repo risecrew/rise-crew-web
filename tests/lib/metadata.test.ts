@@ -13,7 +13,7 @@ describe('localizedAlternates', () => {
     expect(localizedAlternates('ko', '').canonical).toBe('/ko');
   });
   it('lists the public pages', () => {
-    expect(PAGE_PATHS).toEqual(['', '/about', '/program', '/network', '/join']);
+    expect(PAGE_PATHS).toEqual(['', '/about', '/program', '/program/vcc', '/network', '/join']);
   });
 });
 

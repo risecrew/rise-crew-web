@@ -8,6 +8,7 @@ import { PageCover } from '@/components/site/page-cover';
 import { getApplyButtonLabel } from '@/components/site/site-header';
 import type { Stage } from '@/content/schema';
 import { asLocale } from '@/i18n/as-locale';
+import { TextLink } from '@/components/site/text-link';
 import { Link } from '@/i18n/navigation';
 import { getGrowthSteps, getPhotos, getPrograms, getStamps, pick } from '@/lib/content';
 import { eventOf, recentEvents } from '@/lib/events';
@@ -27,7 +28,7 @@ const STEPS: Record<Stage, string[]> = {
 };
 // Each stage's photo.
 const PHOTO: Partial<Record<Stage, string>> = {
-  campus: 'seminar-2025-11',
+  campus: 'vcc-2026-04',
   domestic: 'workshop-2026-01',
   global: 'techfest-vietnam',
 };
@@ -145,6 +146,11 @@ export default async function ProgramPage({ params }: Props) {
                             </li>
                           ))}
                         </ul>
+                      ) : null}
+                      {program.id === 'vcc' ? (
+                        <TextLink href="/program/vcc" className="mt-3">
+                          {t('vccLink')}
+                        </TextLink>
                       ) : null}
                     </li>
                   ))}

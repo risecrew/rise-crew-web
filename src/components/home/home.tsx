@@ -83,7 +83,7 @@ export async function Home({ locale, stats, stamps, photos, partners, recruitmen
       <Stages
         locale={locale}
         photos={{
-          campus: shot('seminar-2025-11'),
+          campus: shot('vcc-2026-04'),
           domestic: shot('workshop-2026-01'),
           global: shot('techfest-vietnam'),
         }}

@@ -12,6 +12,7 @@ import { recruitment } from '@/content/data/recruitment';
 import { stamps } from '@/content/data/stamps';
 import { stats } from '@/content/data/stats';
 import { steps } from '@/content/data/steps';
+import { vccSessions } from '@/content/data/vcc';
 import {
   benefitSchema,
   faqSchema,
@@ -26,6 +27,7 @@ import {
   recruitmentSchema,
   stampSchema,
   statSchema,
+  vccSessionSchema,
   type Localized,
   type Partner,
   type Stamp,
@@ -48,6 +50,7 @@ const data = {
   recruitment: recruitmentSchema.parse(recruitment),
   officerRecruitment: officerRecruitmentSchema.parse(officerRecruitment),
   photos: z.array(photoSchema).parse(photos),
+  vccSessions: z.array(vccSessionSchema).parse(vccSessions),
 };
 
 export function pick(text: Localized, locale: Locale): string {
@@ -115,6 +118,9 @@ export async function getRecruitment() {
 }
 export async function getOfficerRecruitment() {
   return data.officerRecruitment;
+}
+export async function getVccSessions() {
+  return data.vccSessions;
 }
 export async function getPhotos() {
   return data.photos;

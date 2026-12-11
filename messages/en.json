@@ -26,6 +26,10 @@
     "program": {
       "title": "Program | RISE CREW",
       "description": "From campus to the world: the three stages of the RISE CREW program."
+    },
+    "vcc": {
+      "title": "VCC | RISE CREW",
+      "description": "Topics, speakers and card news from each session of VCC, the hands-on venture course by RISE CREW and Kakao Mobility."
     }
   },
   "Nav": {
@@ -105,7 +109,7 @@
         "label": "Campus",
         "word": "Campus",
         "goal": "The basics of a startup",
-        "item1": "18 VCC startup sessions",
+        "item1": "14 VCC startup sessions",
         "item2": "1:1 mentoring",
         "item3": "Team building and seminars"
       },
@@ -1019,6 +1023,30 @@
       "body": "Take the model proven in Korea to markets abroad."
     },
     "lately": "Recent activities in this stage",
-    "cta": "Want to take part?"
+    "cta": "Want to take part?",
+    "vccLink": "See every session"
+  },
+  "Vcc": {
+    "eyebrow": "Program",
+    "title": "VCC: learning from founders",
+    "lead": "A hands-on venture course built with Kakao Mobility. In 2026 it brought in founders and investors 14 times.",
+    "listTitle": "Session by session",
+    "listBody": "Sessions 2 to 14, as told in their card news (in Korean).",
+    "number": "Session {number}",
+    "place": {
+      "skku": "SKKU International Hall",
+      "kakao": "Kakao Mobility office"
+    },
+    "mentor": "RISE CREW mentor",
+    "cards": "See {count} cards",
+    "open": "Open the {count} cards of session {number}",
+    "cover": "Cover card of session {number}: {topic}",
+    "card": "Session {number}, card {index}",
+    "viewer": "VCC session {number} card news",
+    "caption": "VCC session {number} · {topic}",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "See the whole program"
   }
 }

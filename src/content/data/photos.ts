@@ -20,6 +20,20 @@ export const photos: Photo[] = [
     temporary: false,
   },
   {
+    // Cut from a VCC card news card, above its text; there is no separate original.
+    id: 'vcc-2026-04',
+    src: '/images/activities/vcc-2026-04.jpg',
+    width: 1080,
+    height: 720,
+    alt: L(
+      '강의실을 채우고 VCC 2차 강연을 듣는 참가자들',
+      'Participants filling a lecture room at the second VCC session',
+    ),
+    source: archive('2026.4.3', 'Apr 3, 2026'),
+    temporary: false,
+    event: 'vcc-2',
+  },
+  {
     id: 'workshop-2026-01',
     src: '/images/activities/workshop-2026-01.jpg',
     width: 2400,
