@@ -1,6 +1,7 @@
 'use server';
 
 import { notFound, redirect } from 'next/navigation';
+import { after } from 'next/server';
 import { asLocale } from '@/i18n/as-locale';
 import type { Locale } from '@/i18n/locales';
 import { isAuthEnabled } from '@/lib/auth/config';
@@ -8,6 +9,7 @@ import { leaveWelcome } from '@/lib/auth/login';
 import { PRIVACY_POLICY_VERSION, type ProfileUpdate } from '@/lib/auth/profile';
 import { parseProfileForm, readProfileForm } from '@/lib/auth/profile-form';
 import type { FieldErrors, ProfileFormFailure, ProfileFormState } from '@/lib/auth/profile-values';
+import { notifyNewApplicant } from '@/lib/notify/signup';
 import { safeNext } from '@/lib/auth/redirect';
 import { getViewer, type Viewer } from '@/lib/auth/viewer';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -107,6 +109,9 @@ export async function saveProfile(
       .insert(consent('recruit', data.recruit));
     if (consentError) return saveFailed(parsed.values, consentError);
   }
+
+  // The operators hear of a new application by email, once the visitor already has their page.
+  if (mode === 'welcome') after(notifyNewApplicant);
 
   // Someone who has just applied is told so on My page, which is what they need to know next.
   redirect(mode === 'welcome' ? `/${locale}/me` : target);
