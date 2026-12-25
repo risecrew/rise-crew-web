@@ -151,6 +151,7 @@
       "who": "Who",
       "whoValue": "Undergraduate and graduate students at the SKKU Humanities and Social Sciences Campus",
       "period": "When",
+      "notNow": "We are not recruiting right now.",
       "officers": {
         "open": "We are recruiting officers for cohort 3 · until Dec 19",
         "more": "Learn more"
@@ -259,6 +260,10 @@
       "mail": "Send your application by email",
       "ask": "Questions: <email></email> · Instagram <instagram></instagram>"
     },
+    "closed": {
+      "title": "We are not recruiting right now.",
+      "body": "When the next round opens, it will be announced on this page."
+    },
     "who": {
       "title": "Who can apply",
       "whoLabel": "Who",
@@ -268,7 +273,8 @@
         "team": "Startup team"
       },
       "individualLabel": "Individuals",
-      "individualValue": "Individuals cannot apply as a startup team, but can apply as club officers."
+      "individualValue": "Individuals cannot apply as a startup team, but can apply as club officers.",
+      "individualClosed": "Individuals cannot apply as a startup team, but can apply as club officers when we recruit them."
     },
     "ask": "Any other questions? Write to <email></email>.",
     "copy": "Copy email",

@@ -1,3 +1,4 @@
+import { StageLight } from '@/components/site/stage-light';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import type { Photo } from '@/content/schema';
@@ -48,10 +49,7 @@ export function PageCover({ title, eyebrow, lead, photo, children }: Props) {
           />
         </>
       ) : (
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(ellipse_70%_60%_at_50%_100%,rgb(0_62_145/0.45),transparent_70%)]"
-        />
+        <StageLight className="bottom-0" />
       )}
       <div className="relative shell w-full">
         {eyebrow ? <p className="mb-3 text-[15px] font-semibold text-white/80">{eyebrow}</p> : null}

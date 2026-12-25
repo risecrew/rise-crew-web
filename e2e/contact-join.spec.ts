@@ -19,7 +19,7 @@ test('join shows the status, who can apply, six benefits and one answer at a tim
   await expect(who).toContainText('Humanities and Social Sciences Campus');
   await expect(who).toContainText('Startup team');
   await expect(who).not.toContainText('Solo founder');
-  await expect(who).toContainText('can apply as club officers');
+  await expect(who).toContainText('can apply as club officers when we recruit them');
   await expect(page.locator('[data-benefit]')).toHaveCount(6);
   await expect(page.locator('section[aria-labelledby="benefits-title"]')).not.toContainText(
     'internship',
@@ -41,28 +41,23 @@ test('a link to a question opens its answer', async ({ page }) => {
   await expect(page.locator('#faq-other-schools')).toHaveAttribute('open', '');
 });
 
-test('join shows the officers round as open, with the ways to apply', async ({ page }) => {
+test('with the officers round closed, nothing on the site says it is open', async ({ page }) => {
   await page.goto('/ko/join');
-  const round = page.locator('#officers');
-  await expect(round.locator('h2')).toHaveText('3기 운영진 모집');
-  await expect(round).toContainText('모집 중');
-  await expect(round).toContainText('지원서 제출 → 앵커사업단 면접');
-  await expect(round).toContainText('12월 9일(수) ~ 12월 19일(토) 23:59');
-  await expect(round.getByRole('link', { name: '@skku_risecrew' })).toHaveAttribute(
-    'href',
-    'https://www.instagram.com/skku_risecrew/',
-  );
-  await expect(round.getByRole('link', { name: '지원서·면접 일정 폼' })).toHaveAttribute(
-    'href',
-    /^https:\/\/drive\.google\.com\/drive\/folders\//,
-  );
-  await expect(round.getByRole('link', { name: '메일로 지원서 보내기' })).toHaveAttribute(
-    'href',
-    'mailto:risecrew4@gmail.com',
-  );
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('#officers')).toHaveCount(0);
+  await expect(page.locator('a[href$="#officers"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('모집 중');
+  await expect(page.locator('[data-closed-notice]')).toContainText('현재는 모집 기간이 아닙니다.');
 
+  // Even on a day the round was running, the button does not come back.
+  await page.clock.setFixedTime(new Date('2026-12-13T12:00:00+09:00'));
   await page.goto('/ko');
-  await expect(page.locator('[data-officer-line]')).toHaveAttribute('href', '/ko/join#officers');
+  await expect(page.locator('#recruit-title')).toBeVisible();
+  await expect(page.locator('section[aria-labelledby="recruit-title"]')).toContainText(
+    '현재는 모집 기간이 아닙니다.',
+  );
+  await expect(page.locator('[data-officer-line]')).toHaveCount(0);
+  await expect(page.locator('[data-recruit-button]')).toHaveCount(0);
 });
 
 test('teams only: the FAQ sends a person on their own to the officers', async ({ page }) => {

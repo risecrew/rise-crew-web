@@ -37,13 +37,24 @@ export default async function JoinPage({ params }: Props) {
     getBenefits(),
     getFaqs(),
   ]);
+  const officersOpen = officerRound.status === 'open';
 
   return (
     <main id="main" className="bg-stage">
-      <PageCover eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
+      <PageCover eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')}>
+        {recruitment.status === 'closed' && !officersOpen ? (
+          <p
+            data-closed-notice
+            className="mt-8 w-fit rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 text-base break-keep text-white/80"
+          >
+            <strong className="font-semibold text-white">{t('closed.title')}</strong>{' '}
+            {t('closed.body')}
+          </p>
+        ) : null}
+      </PageCover>
 
-      {/* The teams' intake: shown only while it is open. Closed, the page goes straight to the
-          officers' round (the organizers, 2026-12). */}
+      {/* The teams' intake: shown only while it is open. Closed, the page goes straight on
+          (the organizers, 2026-12). The officers' round below works the same way. */}
       {recruitment.status === 'open' ? (
         <section aria-labelledby="status-title" className="text-white">
           <div className="shell">
@@ -66,7 +77,7 @@ export default async function JoinPage({ params }: Props) {
         </section>
       ) : null}
 
-      <OfficerRound round={officerRound} locale={locale} />
+      {officersOpen ? <OfficerRound round={officerRound} locale={locale} /> : null}
 
       <section aria-labelledby="who-title" className={SECTION}>
         <div className="shell">
@@ -90,13 +101,19 @@ export default async function JoinPage({ params }: Props) {
                 {t('who.individualLabel')}
               </dt>
               <dd className="mt-1 break-keep">
-                {t('who.individualValue')}{' '}
-                <a
-                  href="#officers"
-                  className="underline decoration-white/40 hover:decoration-white"
-                >
-                  {t('officers.title')}
-                </a>
+                {officersOpen ? (
+                  <>
+                    {t('who.individualValue')}{' '}
+                    <a
+                      href="#officers"
+                      className="underline decoration-white/40 hover:decoration-white"
+                    >
+                      {t('officers.title')}
+                    </a>
+                  </>
+                ) : (
+                  t('who.individualClosed')
+                )}
               </dd>
             </div>
           </dl>

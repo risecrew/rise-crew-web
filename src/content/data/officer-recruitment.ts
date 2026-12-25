@@ -4,8 +4,10 @@ const L = (ko: string, en: string) => ({ ko, en });
 
 // The organizers' notice for cohort 3's officers (2026-12). From cohort 3 the club takes startup
 // teams only; a person on their own joins as an officer. The headcount is not decided yet, so it
-// reads "O명" as in the notice.
+// reads "O명" as in the notice. Applications ended on Dec 19. For the next round, write its dates here,
+// in Home.recruit.officers and in RecruitButton (messages), then set the status to open.
 export const officerRecruitment: OfficerRecruitment = {
+  status: 'closed',
   closesAt: '2026-12-19T23:59:59+09:00',
   lead: L(
     '내년 RISE CREW 3기 운영을 함께할 핵심 운영진을 모집합니다. 3기부터는 창업팀 중심으로 운영되어, 개인은 운영진으로만 참여할 수 있습니다.',

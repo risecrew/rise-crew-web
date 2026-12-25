@@ -1,3 +1,4 @@
+import { StageLight } from '@/components/site/stage-light';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
@@ -13,10 +14,7 @@ export function AccountLayout({ children }: { children: ReactNode }) {
       id="main"
       className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-clip bg-stage px-5 pt-32 pb-20 text-white md:px-10"
     >
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-[80svh] bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,rgb(0_62_145/0.6),transparent_70%)]"
-      />
+      <StageLight className="h-[min(80svh,640px)]" />
       {children}
     </main>
   );

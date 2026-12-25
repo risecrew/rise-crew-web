@@ -46,16 +46,18 @@ export default async function LocaleLayout({ children, params }: Props) {
           <SiteHeader />
           {children}
           <SiteFooter />
-          <RecruitButton
-            closesAt={round.closesAt}
-            labels={{
-              region: recruit('region'),
-              title: recruit('title'),
-              left: recruit.raw('left'),
-              today: recruit('today'),
-              close: recruit('close'),
-            }}
-          />
+          {round.status === 'open' ? (
+            <RecruitButton
+              closesAt={round.closesAt}
+              labels={{
+                region: recruit('region'),
+                title: recruit('title'),
+                left: recruit.raw('left'),
+                today: recruit('today'),
+                close: recruit('close'),
+              }}
+            />
+          ) : null}
         </NextIntlClientProvider>
       </body>
     </html>
