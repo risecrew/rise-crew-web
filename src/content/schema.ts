@@ -159,8 +159,10 @@ export const recruitmentSchema = z.discriminatedUnion('status', [
 export type Recruitment = z.infer<typeof recruitmentSchema>;
 
 // A round of recruiting for the club's own officers, separate from the startup teams' intake. It
-// shows as open while it is in the content; when it ends, it is taken out or changed by hand.
+// shows only while its status is open: the block on the join page, the line on the home and the
+// button that follows the visitor. Closed, its text stays here for the next round.
 export const officerRecruitmentSchema = z.object({
+  status: z.enum(['open', 'closed']),
   // The end of the application period, with its time zone.
   closesAt: z.iso.datetime({ offset: true }),
   lead: localizedSchema,

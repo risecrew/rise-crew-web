@@ -268,7 +268,8 @@
         "team": "Startup team"
       },
       "individualLabel": "Individuals",
-      "individualValue": "Individuals cannot apply as a startup team, but can apply as club officers."
+      "individualValue": "Individuals cannot apply as a startup team, but can apply as club officers.",
+      "individualClosed": "Individuals cannot apply as a startup team, but can apply as club officers when we recruit them."
     },
     "ask": "Any other questions? Write to <email></email>.",
     "copy": "Copy email",
