@@ -1,3 +1,4 @@
+import { StageLight } from '@/components/site/stage-light';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -58,10 +59,7 @@ export function TeamCover({ name, tagline, facts, logo, photo, badge, actions }:
           />
         </>
       ) : (
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_75%_90%_at_50%_0%,rgb(0_62_145/0.6),transparent_70%)]"
-        />
+        <StageLight className="bottom-0" />
       )}
 
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pt-32 pb-10 md:flex-row md:items-end md:justify-between md:gap-10 md:px-10 md:pb-14">

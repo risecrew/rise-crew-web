@@ -53,6 +53,9 @@ export async function Recruit({
           <h2 id="recruit-title" className="font-display text-headline text-balance break-keep">
             {open ? t('title.open') : t('title.closed')}
           </h2>
+          {!open && officers.status === 'closed' ? (
+            <p className="mt-4 text-base break-keep text-white/80">{t('notNow')}</p>
+          ) : null}
           <div className="mt-8">
             <Link href="/join" className={PRIMARY}>
               {applyLabel}

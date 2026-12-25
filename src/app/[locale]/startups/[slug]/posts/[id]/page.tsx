@@ -1,3 +1,4 @@
+import { StageLight } from '@/components/site/stage-light';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -87,10 +88,7 @@ export default async function PostPage({ params }: Props) {
       id="main"
       className="relative isolate min-h-svh overflow-clip bg-stage px-5 pt-32 pb-20 text-white md:px-10"
     >
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-[80svh] bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,rgb(0_62_145/0.6),transparent_70%)]"
-      />
+      <StageLight className="h-[min(80svh,640px)]" />
       <article className="mx-auto max-w-3xl">
         <Link
           href={`/startups/${team.slug}`}

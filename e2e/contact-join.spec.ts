@@ -47,11 +47,15 @@ test('with the officers round closed, nothing on the site says it is open', asyn
   await expect(page.locator('#officers')).toHaveCount(0);
   await expect(page.locator('a[href$="#officers"]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('모집 중');
+  await expect(page.locator('[data-closed-notice]')).toContainText('현재는 모집 기간이 아닙니다.');
 
   // Even on a day the round was running, the button does not come back.
   await page.clock.setFixedTime(new Date('2026-12-13T12:00:00+09:00'));
   await page.goto('/ko');
   await expect(page.locator('#recruit-title')).toBeVisible();
+  await expect(page.locator('section[aria-labelledby="recruit-title"]')).toContainText(
+    '현재는 모집 기간이 아닙니다.',
+  );
   await expect(page.locator('[data-officer-line]')).toHaveCount(0);
   await expect(page.locator('[data-recruit-button]')).toHaveCount(0);
 });

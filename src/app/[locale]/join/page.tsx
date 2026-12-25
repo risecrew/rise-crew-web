@@ -41,7 +41,17 @@ export default async function JoinPage({ params }: Props) {
 
   return (
     <main id="main" className="bg-stage">
-      <PageCover eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
+      <PageCover eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')}>
+        {recruitment.status === 'closed' && !officersOpen ? (
+          <p
+            data-closed-notice
+            className="mt-8 w-fit rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 text-base break-keep text-white/80"
+          >
+            <strong className="font-semibold text-white">{t('closed.title')}</strong>{' '}
+            {t('closed.body')}
+          </p>
+        ) : null}
+      </PageCover>
 
       {/* The teams' intake: shown only while it is open. Closed, the page goes straight on
           (the organizers, 2026-12). The officers' round below works the same way. */}
